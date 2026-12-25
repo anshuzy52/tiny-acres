@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4e3bd" />
+    <meta
+      name="description"
+      content="Tiny Acres is a cozy browser farming game about growing crops and helping a sleepy village wake up."
+    />
+    <title>Tiny Acres</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23709a63'/%3E%3Cpath d='M16 25V13' stroke='%23fff8e6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 15c-6 0-8-4-8-7 4 0 7 2 8 7zm0-2c1-5 4-7 8-7 0 4-3 7-8 7z' fill='%23f0ba5c'/%3E%3C/svg%3E"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "env": "./env.js"
+        }
+      }
+    </script>
+    <link data-trunk rel="copy-file" href="web/mq_js_bundle.js" />
+    <link data-trunk rel="copy-file" href="web/wasm_bridge.js" />
+    <link data-trunk rel="copy-file" href="web/env.js" />
+    <link
+      data-trunk
+      rel="rust"
+      data-wasm-opt="z"
+      data-wasm-opt-params="--enable-bulk-memory --enable-bulk-memory-opt --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #2e3a2f;
+        overscroll-behavior: none;
+      }
+
+      body {
+        position: fixed;
+        inset: 0;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #glcanvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        outline: none;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="glcanvas" aria-label="Tiny Acres game"></canvas>
+    <script src="./mq_js_bundle.js"></script>
+    <script src="./wasm_bridge.js"></script>
+  </body>
+</html>
