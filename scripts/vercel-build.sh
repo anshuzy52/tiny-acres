@@ -24,26 +24,9 @@ fi
 echo "==> Ensuring the wasm32 target is installed"
 rustup target add wasm32-unknown-unknown
 
-TRUNK_VERSION="${TRUNK_VERSION:-0.22.3}"
 if ! command -v trunk >/dev/null 2>&1; then
-  echo "==> Installing Trunk v${TRUNK_VERSION}"
-  case "$(uname -m)" in
-    x86_64 | amd64) TRUNK_ARCH="x86_64" ;;
-    aarch64 | arm64) TRUNK_ARCH="aarch64" ;;
-    *)
-      echo "Unsupported CPU architecture: $(uname -m)" >&2
-      exit 1
-      ;;
-  esac
-  mkdir -p "$CARGO_HOME/bin"
-  tmp_dir="$(mktemp -d)"
-  archive="${tmp_dir}/trunk.tar.gz"
-  curl -fsSL --retry 3 \
-    "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-${TRUNK_ARCH}-unknown-linux-gnu.tar.gz" \
-    -o "$archive"
-  tar -xzf "$archive" -C "$tmp_dir"
-  install -m 0755 "${tmp_dir}/trunk" "$CARGO_HOME/bin/trunk"
-  rm -rf "$tmp_dir"
+  echo "==> Installing Trunk from source"
+  cargo install trunk --locked
 fi
 
 rustc --version
