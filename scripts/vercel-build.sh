@@ -16,10 +16,9 @@ if ! command -v rustup >/dev/null 2>&1; then
     | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
 fi
 
-if ! rustup show active-toolchain >/dev/null 2>&1; then
-  echo "==> Selecting the stable Rust toolchain"
-  rustup default stable
-fi
+echo "==> Updating Rust to stable"
+rustup update stable
+rustup default stable
 
 echo "==> Ensuring the wasm32 target is installed"
 rustup target add wasm32-unknown-unknown
